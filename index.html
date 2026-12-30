@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0f1115">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Control Atlas">
+    <link rel="apple-touch-icon" href="icono-atlas.jpg">
+    <link rel="icon" type="image/jpeg" href="icono-atlas.jpg">
     <title>Control Atlas 🐾</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
             --bg-primary: #0f1115;
@@ -20,15 +22,15 @@
             --danger: #ef4444;
             --warning: #f59e0b;
             --border: #2d3342;
-            --safe-top: env(safe-area-inset-top, 16px);
-            --safe-bottom: env(safe-area-inset-bottom, 16px);
+            --safe-top: env(safe-area-inset-top, 20px);
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -45,16 +47,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 20px 14px;
+            padding: 0 20px 15px;
             border-bottom: 1px solid var(--border);
         }
 
-        .header-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
+        .header-title { display: flex; align-items: center; gap: 12px; }
         .avatar-mini {
             width: 44px;
             height: 44px;
@@ -63,6 +60,9 @@
             border: 2px solid var(--accent);
             background-color: var(--bg-card);
         }
+
+        h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.5px; }
+        .subtitle { font-size: 0.8rem; color: var(--text-muted); }
 
         .icon-btn {
             background: var(--bg-card);
@@ -75,29 +75,12 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1.15rem;
-            transition: transform 0.15s ease, background-color 0.2s ease;
+            font-size: 1.2rem;
         }
 
-        .icon-btn:active {
-            transform: scale(0.95);
-            background: var(--accent);
-        }
-
-        .container {
-            padding: 16px 20px;
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        .view {
-            display: none;
-            animation: fadeIn 0.2s ease-in-out;
-        }
-
-        .view.active {
-            display: block;
-        }
+        .container { padding: 16px 20px; max-width: 600px; margin: 0 auto; }
+        .view { display: none; animation: fadeIn 0.2s ease-in-out; }
+        .view.active { display: block; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(5px); }
@@ -116,18 +99,11 @@
             box-shadow: 0 8px 24px rgba(0,0,0,0.25);
         }
 
-        .hero-photo-wrapper {
-            position: relative;
-            width: 84px;
-            height: 84px;
-            flex-shrink: 0;
-            cursor: pointer;
-        }
-
+        .hero-photo-wrapper { position: relative; width: 92px; height: 92px; flex-shrink: 0; cursor: pointer; }
         .hero-photo {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
+            width: 92px;
+            height: 92px;
+            border-radius: 22px;
             object-fit: cover;
             border: 3px solid var(--accent);
             background: var(--bg-secondary);
@@ -135,8 +111,8 @@
 
         .photo-edit-badge {
             position: absolute;
-            bottom: 0;
-            right: 0;
+            bottom: -4px;
+            right: -4px;
             background: var(--accent);
             color: #fff;
             width: 28px;
@@ -149,201 +125,82 @@
             border: 2px solid var(--bg-card);
         }
 
+        .hero-info h2 { font-size: 1.4rem; margin-bottom: 4px; }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
         .badge {
-            background: rgba(200, 122, 75, 0.16);
+            background: rgba(200, 122, 75, 0.15);
             color: var(--accent-hover);
-            border: 1px solid rgba(200, 122, 75, 0.35);
+            border: 1px solid rgba(200, 122, 75, 0.3);
             padding: 4px 10px;
-            border-radius: 999px;
+            border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 600;
         }
 
         .badge.alert {
-            background: rgba(239, 68, 68, 0.16);
+            background: rgba(239, 68, 68, 0.15);
             color: #fca5a5;
-            border-color: rgba(239, 68, 68, 0.35);
+            border-color: rgba(239, 68, 68, 0.3);
         }
 
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 22px 0 12px;
-        }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
+        .section-title { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
 
-        .section-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text-main);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .countdown-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
-        }
-
+        .countdown-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .countdown-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
         .countdown-card.urgent { border-color: var(--danger); }
         .countdown-card.soon { border-color: var(--warning); }
-
+        .cd-header { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+        .cd-days { font-size: 1.5rem; font-weight: 800; }
+        .cd-days span { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+        .cd-date { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
         .cd-action {
             margin-top: 10px;
             width: 100%;
             background: var(--bg-secondary);
             border: 1px solid var(--border);
             color: var(--accent-hover);
-            padding: 7px;
-            border-radius: 10px;
-            font-size: 0.76rem;
+            padding: 6px;
+            border-radius: 8px;
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
         }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 14px;
-        }
-
-        .card-title {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--accent-hover);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+        .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--accent-hover); }
         .form-group { margin-bottom: 12px; }
-
-        label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-
+        label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
         input, select, textarea {
             width: 100%;
             background: var(--bg-secondary);
             border: 1px solid var(--border);
             color: var(--text-main);
             padding: 11px 12px;
-            border-radius: 12px;
-            font-size: 0.94rem;
-            outline: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
         }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { background: var(--accent); color: #fff; border: none; padding: 12px 16px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; width: 100%; cursor: pointer; }
+        .btn-secondary { background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-main); }
 
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--accent);
-        }
+        .log-item { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px; }
+        .log-meta { font-size: 0.75rem; color: var(--accent-hover); font-weight: 600; margin-bottom: 4px; }
+        .delete-btn { background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; }
 
-        .row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .btn {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 0.94rem;
-            font-weight: 600;
-            width: 100%;
-            cursor: pointer;
-        }
-
-        .btn-secondary {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-        }
-
-        .log-item {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .delete-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        .emergency-box {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 16px;
-        }
-
-        .emergency-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 7px 0;
-            border-bottom: 1px solid rgba(239, 68, 68, 0.15);
-            font-size: 0.85rem;
-            gap: 8px;
-        }
-
+        .emergency-box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+        .emergency-box h3 { color: #fca5a5; font-size: 0.9rem; margin-bottom: 8px; }
+        .emergency-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(239, 68, 68, 0.15); font-size: 0.85rem; }
         .emergency-row:last-child { border-bottom: none; }
-
-        .call-link {
-            background: var(--danger);
-            color: #fff;
-            text-decoration: none;
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.78rem;
-            white-space: nowrap;
-        }
-
-        .chart-container {
-            width: 100%;
-            height: 155px;
-            background: var(--bg-secondary);
-            border-radius: 12px;
-            padding: 10px;
-            margin-top: 12px;
-            border: 1px solid var(--border);
-        }
+        .call-link { background: var(--danger); color: white; text-decoration: none; padding: 4px 10px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; }
 
         nav.bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(24, 27, 34, 0.96);
+            background: rgba(24, 27, 34, 0.95);
             backdrop-filter: blur(12px);
             border-top: 1px solid var(--border);
             display: flex;
@@ -351,157 +208,101 @@
             padding: 8px 4px calc(var(--safe-bottom) + 6px);
             z-index: 100;
         }
-
-        .nav-item {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            font-size: 0.68rem;
-            font-weight: 600;
-            cursor: pointer;
-            width: 20%;
-        }
-
+        .nav-item { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 600; cursor: pointer; width: 20%; }
         .nav-item.active { color: var(--accent-hover); }
+        .nav-icon { font-size: 1.3rem; }
 
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            text-align: center;
-        }
-
-        .cal-cell {
-            background: var(--bg-secondary);
-            border-radius: 8px;
-            min-height: 44px;
-            padding: 4px 2px;
-            font-size: 0.84rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border: 1px solid transparent;
-        }
-
-        .cal-cell.today {
-            border-color: var(--accent);
-            font-weight: 800;
-        }
-
-        .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-day-name { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; padding-bottom: 6px; }
+        .cal-cell { background: var(--bg-secondary); border-radius: 8px; min-height: 44px; padding: 4px 2px; font-size: 0.85rem; display: flex; flex-direction: column; align-items: center; border: 1px solid transparent; }
+        .cal-cell.today { border-color: var(--accent); font-weight: 800; }
+        .cal-dots { display: flex; gap: 2px; margin-top: 3px; flex-wrap: wrap; justify-content: center; }
+        .dot { width: 6px; height: 6px; border-radius: 50%; }
         .dot-vet { background: #3b82f6; }
         .dot-bath { background: #06b6d4; }
         .dot-pipeta { background: #10b981; }
         .dot-desp { background: #a855f7; }
         .dot-inc { background: #ef4444; }
+        .chart-container { width: 100%; height: 150px; background: var(--bg-secondary); border-radius: 12px; padding: 10px; margin-top: 10px; border: 1px solid var(--border); }
 
         .toast {
             position: fixed;
             top: calc(var(--safe-top) + 12px);
             left: 50%;
-            transform: translateX(-50%) translateY(-20px);
+            transform: translateX(-50%) translateY(-120%);
             background: var(--bg-card);
             border: 1px solid var(--accent);
             color: var(--text-main);
             padding: 10px 16px;
             border-radius: 12px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.25s ease;
             z-index: 200;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: transform 0.25s ease;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
         }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
-    <!-- Mensaje flotante no bloqueante (sin alert) -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast"></div>
 
     <header>
         <div class="header-title">
-            <img id="headerAvatar" src="https://placehold.co/96x96/20242e/c87a4b?text=Atlas" onerror="this.src='https://placehold.co/96x96/20242e/ffffff?text=🐾'" alt="Atlas" class="avatar-mini">
+            <img id="headerAvatar" src="icono-atlas.jpg" alt="Atlas" class="avatar-mini">
             <div>
-                <h1 id="headerName" class="text-xl font-bold tracking-tight">Atlas</h1>
-                <div class="text-xs text-gray-400">Panel de Control y Salud</div>
+                <h1 id="headerName">Atlas</h1>
+                <div class="subtitle">Panel de Control y Salud</div>
             </div>
         </div>
-        <button class="icon-btn" onclick="switchView('config')" title="Configuración" aria-label="Configuración">⚙️</button>
+        <button class="icon-btn" onclick="switchView('config')" title="Configuración">⚙️</button>
     </header>
 
-    <main class="container">
-        <!-- VISTA 1: INICIO -->
-        <section id="view-home" class="view active">
+    <div class="container">
+        <div id="view-home" class="view active">
             <div class="hero-card">
                 <div class="hero-photo-wrapper" onclick="document.getElementById('photoInput').click()">
-                    <img id="heroPhoto" src="https://placehold.co/180x180/20242e/c87a4b?text=Atlas" onerror="this.src='https://placehold.co/180x180/20242e/ffffff?text=🐕'" alt="Foto de Atlas" class="hero-photo">
+                    <img id="heroPhoto" src="icono-atlas.jpg" alt="Foto de Atlas" class="hero-photo">
                     <div class="photo-edit-badge">📷</div>
-                    <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
                 </div>
-                <div class="min-w-0 flex-1">
-                    <h2 id="heroName" class="text-xl font-bold truncate">Atlas</h2>
-                    <div id="heroBreed" class="text-xs text-gray-400 mt-0.5">Peso actual: -- kg</div>
-                    <div id="heroBadges" class="flex flex-wrap gap-1.5 mt-2"></div>
+                <div class="hero-info">
+                    <h2 id="heroName">Atlas</h2>
+                    <div class="subtitle" id="heroBreed">Peso actual: -- kg</div>
+                    <div class="hero-badges" id="heroBadges"></div>
                 </div>
             </div>
 
-            <div class="section-header">
-                <span class="section-title">⏳ Próximos Eventos</span>
-            </div>
+            <div class="section-header"><span class="section-title">⏳ Próximos Eventos</span></div>
             <div class="countdown-grid" id="countdownGrid"></div>
 
-            <div class="section-header">
-                <span class="section-title">🥣 Ración Diaria Actual</span>
-            </div>
+            <div class="section-header"><span class="section-title">🥣 Ración Diaria Actual</span></div>
             <div class="card" id="homeFoodCard"></div>
 
-            <div class="section-header">
-                <span class="section-title">🚨 Urgencias e Identificación</span>
-            </div>
+            <div class="section-header"><span class="section-title">🚨 Urgencias e Identificación</span></div>
             <div class="emergency-box" id="homeEmergencyBox"></div>
-        </section>
+        </div>
 
-        <!-- VISTA 2: AGENDA -->
-        <section id="view-calendar" class="view">
+        <div id="view-calendar" class="view">
             <div class="card">
-                <div class="flex justify-between items-center mb-3">
-                    <button class="icon-btn" onclick="changeMonth(-1)" aria-label="Mes anterior">◀</button>
-                    <h3 id="calMonthYear" class="capitalize font-bold text-base">Mes Año</h3>
-                    <button class="icon-btn" onclick="changeMonth(1)" aria-label="Mes siguiente">▶</button>
+                <div class="cal-header">
+                    <button class="icon-btn" onclick="changeMonth(-1)">◀</button>
+                    <h3 id="calMonthYear" style="text-transform: capitalize;">Mes Año</h3>
+                    <button class="icon-btn" onclick="changeMonth(1)">▶</button>
                 </div>
-                <div class="cal-grid text-xs font-bold text-gray-400 pb-1.5">
-                    <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+                <div class="cal-grid">
+                    <div class="cal-day-name">L</div><div class="cal-day-name">M</div><div class="cal-day-name">X</div>
+                    <div class="cal-day-name">J</div><div class="cal-day-name">V</div><div class="cal-day-name">S</div><div class="cal-day-name">D</div>
                 </div>
                 <div class="cal-grid" id="calDaysGrid"></div>
-                <div class="flex flex-wrap justify-center gap-3 mt-3 text-xs text-gray-400">
-                    <span><i class="dot dot-vet"></i> Vet/Vacuna</span>
-                    <span><i class="dot dot-pipeta"></i> Pipeta</span>
-                    <span><i class="dot dot-desp"></i> Desp. Int</span>
-                    <span><i class="dot dot-bath"></i> Baño</span>
-                    <span><i class="dot dot-inc"></i> Incidencia</span>
-                </div>
             </div>
 
             <div class="card">
                 <div class="card-title">➕ Registrar Evento / Cuidado</div>
                 <div class="row-2">
                     <div class="form-group">
-                        <label for="eventType">Tipo de evento</label>
+                        <label>Tipo de evento</label>
                         <select id="eventType">
                             <option value="pipeta">💧 Pipeta / Desp. Externa</option>
                             <option value="desp_int">💊 Desparasitación Interna</option>
@@ -510,331 +311,193 @@
                             <option value="vet">🩺 Visita Veterinario</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="eventDate">Fecha</label>
-                        <input type="date" id="eventDate">
-                    </div>
+                    <div class="form-group"><label>Fecha</label><input type="date" id="eventDate"></div>
                 </div>
-                <div class="form-group">
-                    <label for="eventNote">Detalle / Producto / Próxima revisión</label>
-                    <input type="text" id="eventNote" placeholder="Ej: Bravecto, Rabia anual, Champú...">
-                </div>
+                <div class="form-group"><label>Detalle</label><input type="text" id="eventNote" placeholder="Ej: Bravecto, Rabia anual..."></div>
                 <button class="btn" onclick="addCareEvent()">Guardar en Agenda</button>
             </div>
-
-            <div class="section-header">
-                <span class="section-title">📋 Historial Completo</span>
-            </div>
+            <div class="section-header"><span class="section-title">📋 Historial Completo</span></div>
             <div id="eventsHistoryList"></div>
-        </section>
+        </div>
 
-        <!-- VISTA 3: PESO / COMIDA -->
-        <section id="view-food" class="view">
+        <div id="view-food" class="view">
             <div class="card">
                 <div class="card-title">🍖 Plan de Alimentación</div>
-                <div class="form-group">
-                    <label for="foodBrand">Marca / Tipo de Comida</label>
-                    <input type="text" id="foodBrand" placeholder="Ej: Pienso bajo en purinas + BARF">
-                </div>
+                <div class="form-group"><label>Marca / Tipo</label><input type="text" id="foodBrand"></div>
                 <div class="row-2">
+                    <div class="form-group"><label>Gramos diarios (g)</label><input type="number" id="foodGrams"></div>
                     <div class="form-group">
-                        <label for="foodGrams">Gramos diarios totales (g)</label>
-                        <input type="number" id="foodGrams" placeholder="Ej: 320">
-                    </div>
-                    <div class="form-group">
-                        <label for="foodMeals">Tomas al día</label>
-                        <select id="foodMeals">
-                            <option value="2">2 tomas (Mañana / Noche)</option>
-                            <option value="3">3 tomas</option>
-                            <option value="1">1 toma</option>
-                        </select>
+                        <label>Tomas al día</label>
+                        <select id="foodMeals"><option value="2">2 tomas</option><option value="3">3 tomas</option><option value="1">1 toma</option></select>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label for="foodNotes">Notas nutricionales / Suplementos</label>
-                    <input type="text" id="foodNotes" placeholder="Ej: Control purinas, aceite de salmón...">
-                </div>
+                <div class="form-group"><label>Notas</label><input type="text" id="foodNotes"></div>
                 <button class="btn" onclick="saveFoodConfig()">Actualizar Alimentación</button>
             </div>
 
             <div class="card">
                 <div class="card-title">⚖️ Registro y Evolución de Peso</div>
                 <div class="row-2">
-                    <div class="form-group">
-                        <label for="weightVal">Peso (kg)</label>
-                        <input type="number" step="0.05" id="weightVal" placeholder="Ej: 18.5">
-                    </div>
-                    <div class="form-group">
-                        <label for="weightDate">Fecha</label>
-                        <input type="date" id="weightDate">
-                    </div>
+                    <div class="form-group"><label>Peso (kg)</label><input type="number" step="0.05" id="weightVal"></div>
+                    <div class="form-group"><label>Fecha</label><input type="date" id="weightDate"></div>
                 </div>
                 <div class="form-group">
-                    <label for="weightPct">% Ración recomendada según peso (Calculadora)</label>
-                    <div class="flex items-center gap-2">
-                        <input type="number" step="0.5" id="weightPct" value="2.5" class="w-24">
-                        <span id="calcFoodResult" class="text-xs font-semibold text-[#df8e5d]">Introduce peso para calcular gramos</span>
+                    <label>% Ración recomendada</label>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <input type="number" step="0.5" id="weightPct" value="2.5" style="width:90px;">
+                        <span id="calcFoodResult" style="font-size:0.85rem; color:var(--accent-hover); font-weight:600;">Introduce peso</span>
                     </div>
                 </div>
                 <button class="btn" onclick="addWeight()">Registrar Peso</button>
                 <div class="chart-container" id="weightChartBox"></div>
             </div>
-
-            <div class="section-header">
-                <span class="section-title">📊 Historial de Pesajes</span>
-            </div>
+            <div class="section-header"><span class="section-title">📊 Historial de Pesajes</span></div>
             <div id="weightHistoryList"></div>
-        </section>
+        </div>
 
-        <!-- VISTA 4: INCIDENCIAS -->
-        <section id="view-health" class="view">
+        <div id="view-health" class="view">
             <div class="card">
-                <div class="card-title">🤒 Registrar Incidencia / Cuando esté malo</div>
+                <div class="card-title">🤒 Registrar Incidencia</div>
                 <div class="row-2">
+                    <div class="form-group"><label>Fecha</label><input type="date" id="incDate"></div>
                     <div class="form-group">
-                        <label for="incDate">Fecha</label>
-                        <input type="date" id="incDate">
-                    </div>
-                    <div class="form-group">
-                        <label for="incSeverity">Gravedad / Estado</label>
-                        <select id="incSeverity">
-                            <option value="Leve">🟡 Leve / Observación</option>
-                            <option value="Moderada">🟠 Moderada / Tratamiento</option>
-                            <option value="Urgente">🔴 Urgencia Veterinaria</option>
-                        </select>
+                        <label>Gravedad</label>
+                        <select id="incSeverity"><option value="Leve">🟡 Leve</option><option value="Moderada">🟠 Moderada</option><option value="Urgente">🔴 Urgente</option></select>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label for="incTitle">Síntoma / Motivo</label>
-                    <input type="text" id="incTitle" placeholder="Ej: Vómito puntual, cojera, diarrea...">
-                </div>
-                <div class="form-group">
-                    <label for="incDesc">Tratamiento / Medicación / Evolución</label>
-                    <textarea id="incDesc" rows="2" placeholder="Anota dosis, dieta blanda o indicaciones..."></textarea>
-                </div>
+                <div class="form-group"><label>Síntoma / Motivo</label><input type="text" id="incTitle"></div>
+                <div class="form-group"><label>Tratamiento</label><textarea id="incDesc" rows="2"></textarea></div>
                 <button class="btn" onclick="addIncident()">Guardar Incidencia</button>
             </div>
-
-            <div class="section-header">
-                <span class="section-title">🩺 Diario de Incidencias y Salud</span>
-            </div>
+            <div class="section-header"><span class="section-title">🩺 Diario de Incidencias</span></div>
             <div id="incidentsList"></div>
-        </section>
+        </div>
 
-        <!-- VISTA 5: FICHA / CONFIG -->
-        <section id="view-config" class="view">
+        <div id="view-config" class="view">
             <div class="card">
                 <div class="card-title">🆔 Identificación y Legal</div>
                 <div class="row-2">
-                    <div class="form-group">
-                        <label for="cfgName">Nombre</label>
-                        <input type="text" id="cfgName" value="Atlas">
-                    </div>
-                    <div class="form-group">
-                        <label for="cfgBreed">Raza / Fecha Nacimiento</label>
-                        <input type="text" id="cfgBreed" placeholder="Ej: Dálmata">
-                    </div>
+                    <div class="form-group"><label>Nombre</label><input type="text" id="cfgName" value="Atlas"></div>
+                    <div class="form-group"><label>Raza / Nacimiento</label><input type="text" id="cfgBreed"></div>
                 </div>
-                <div class="form-group">
-                    <label for="cfgChip">Número de Microchip</label>
-                    <input type="text" id="cfgChip" placeholder="Ej: 9410000...">
-                </div>
-                <div class="form-group">
-                    <label for="cfgAiac">Registro AIAC</label>
-                    <input type="text" id="cfgAiac" placeholder="Nº Registro / Estado AIAC">
-                </div>
-                <div class="form-group">
-                    <label for="cfgInsurance">Seguro Responsabilidad Civil</label>
-                    <input type="text" id="cfgInsurance" placeholder="Compañía y Nº Póliza">
-                </div>
-                <div class="form-group">
-                    <label for="cfgAllergies">Alergias e Intolerancias</label>
-                    <input type="text" id="cfgAllergies" placeholder="Ej: Control purinas">
-                </div>
+                <div class="form-group"><label>Microchip</label><input type="text" id="cfgChip"></div>
+                <div class="form-group"><label>Registro AIAC</label><input type="text" id="cfgAiac"></div>
+                <div class="form-group"><label>Seguro RC</label><input type="text" id="cfgInsurance"></div>
+                <div class="form-group"><label>Alergias</label><input type="text" id="cfgAllergies"></div>
             </div>
-
             <div class="card">
-                <div class="card-title">⏱️ Frecuencia Recordatorios (Días)</div>
+                <div class="card-title">⏱️ Ciclos (días)</div>
                 <div class="row-2">
-                    <div class="form-group">
-                        <label for="cfgCyclePipeta">Ciclo Pipeta</label>
-                        <input type="number" id="cfgCyclePipeta" value="30">
-                    </div>
-                    <div class="form-group">
-                        <label for="cfgCycleDesp">Ciclo Desp. Interna</label>
-                        <input type="number" id="cfgCycleDesp" value="90">
-                    </div>
+                    <div class="form-group"><label>Pipeta</label><input type="number" id="cfgCyclePipeta" value="30"></div>
+                    <div class="form-group"><label>Desp. Interna</label><input type="number" id="cfgCycleDesp" value="90"></div>
                 </div>
                 <div class="row-2">
-                    <div class="form-group">
-                        <label for="cfgCycleBath">Ciclo Baño</label>
-                        <input type="number" id="cfgCycleBath" value="30">
-                    </div>
-                    <div class="form-group">
-                        <label for="cfgCycleVaccine">Ciclo Vacuna Anual</label>
-                        <input type="number" id="cfgCycleVaccine" value="365">
-                    </div>
+                    <div class="form-group"><label>Baño</label><input type="number" id="cfgCycleBath" value="30"></div>
+                    <div class="form-group"><label>Vacuna</label><input type="number" id="cfgCycleVaccine" value="365"></div>
                 </div>
             </div>
-
             <div class="card">
-                <div class="card-title">📞 Contactos de Emergencia</div>
+                <div class="card-title">📞 Contactos Emergencia</div>
                 <div class="row-2">
-                    <div class="form-group">
-                        <label for="cfgVetName">Veterinario Habitual</label>
-                        <input type="text" id="cfgVetName" placeholder="Clínica Vet">
-                    </div>
-                    <div class="form-group">
-                        <label for="cfgVetPhone">Teléfono Vet</label>
-                        <input type="tel" id="cfgVetPhone" placeholder="93...">
-                    </div>
+                    <div class="form-group"><label>Veterinario</label><input type="text" id="cfgVetName"></div>
+                    <div class="form-group"><label>Tel. Vet</label><input type="tel" id="cfgVetPhone"></div>
                 </div>
                 <div class="row-2">
-                    <div class="form-group">
-                        <label for="cfgUrgName">Urgencias 24h</label>
-                        <input type="text" id="cfgUrgName" placeholder="Hospital Vet 24h">
-                    </div>
-                    <div class="form-group">
-                        <label for="cfgUrgPhone">Teléfono Urgencias</label>
-                        <input type="tel" id="cfgUrgPhone" placeholder="93...">
-                    </div>
+                    <div class="form-group"><label>Urgencias 24h</label><input type="text" id="cfgUrgName"></div>
+                    <div class="form-group"><label>Tel. Urgencias</label><input type="tel" id="cfgUrgPhone"></div>
                 </div>
-                <button class="btn" onclick="saveConfig()">Guardar Toda la Configuración</button>
+                <button class="btn" onclick="saveConfig()">Guardar Configuración</button>
             </div>
-
             <div class="card">
                 <div class="card-title">💾 Copia de Seguridad</div>
-                <p class="text-xs text-gray-400 mb-3">Exporta o importa tus datos en formato JSON para conservar el historial de Atlas.</p>
                 <div class="row-2">
                     <button class="btn btn-secondary" onclick="exportData()">📤 Exportar JSON</button>
                     <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📥 Importar JSON</button>
-                    <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)">
+                    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </div>
 
-    <nav class="bottom-nav" aria-label="Navegación principal">
-        <button class="nav-item active" id="nav-home" onclick="switchView('home')">
-            <span class="text-xl">🏠</span><span>Inicio</span>
-        </button>
-        <button class="nav-item" id="nav-calendar" onclick="switchView('calendar')">
-            <span class="text-xl">📅</span><span>Agenda</span>
-        </button>
-        <button class="nav-item" id="nav-food" onclick="switchView('food')">
-            <span class="text-xl">⚖️</span><span>Peso/Comida</span>
-        </button>
-        <button class="nav-item" id="nav-health" onclick="switchView('health')">
-            <span class="text-xl">🩺</span><span>Incidencias</span>
-        </button>
-        <button class="nav-item" id="nav-config" onclick="switchView('config')">
-            <span class="text-xl">⚙️</span><span>Ficha/Config</span>
-        </button>
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchView('home')"><span class="nav-icon">🏠</span><span>Inicio</span></button>
+        <button class="nav-item" id="nav-calendar" onclick="switchView('calendar')"><span class="nav-icon">📅</span><span>Agenda</span></button>
+        <button class="nav-item" id="nav-food" onclick="switchView('food')"><span class="nav-icon">⚖️</span><span>Peso/Comida</span></button>
+        <button class="nav-item" id="nav-health" onclick="switchView('health')"><span class="nav-icon">🩺</span><span>Incidencias</span></button>
+        <button class="nav-item" id="nav-config" onclick="switchView('config')"><span class="nav-icon">⚙️</span><span>Ficha/Config</span></button>
     </nav>
 
     <script>
-        const STORAGE_KEY = 'atlasControlData_v1';
-
+        const DEFAULT_PHOTO = 'icono-atlas.jpg';
         const defaultData = {
-            config: {
-                name: 'Atlas',
-                breed: 'Dálmata',
-                chip: '',
-                aiac: '',
-                insurance: '',
-                allergies: 'Control purinas',
-                vetName: 'Veterinario Habitual',
-                vetPhone: '',
-                urgName: 'Urgencias Vet 24h',
-                urgPhone: '',
-                cyclePipeta: 30,
-                cycleDesp: 90,
-                cycleBath: 30,
-                cycleVaccine: 365,
-                photo: ''
-            },
-            food: {
-                brand: 'Pienso bajo en purinas / BARF',
-                grams: 300,
-                meals: '2',
-                notes: ''
-            },
-            events: [],
-            weights: [],
-            incidents: []
+            config: { name: 'Atlas', breed: 'Dálmata', chip: '', aiac: '', insurance: '', allergies: 'Control purinas', vetName: 'Veterinario Habitual', vetPhone: '', urgName: 'Urgencias Vet 24h', urgPhone: '', cyclePipeta: 30, cycleDesp: 90, cycleBath: 30, cycleVaccine: 365, photo: DEFAULT_PHOTO },
+            food: { brand: 'Pienso bajo en purinas / BARF', grams: 300, meals: '2', notes: '' },
+            events: [], weights: [], incidents: []
+        };
+        let appData = JSON.parse(localStorage.getItem('atlasControlData')) || defaultData;
+        let currentCalDate = new Date();
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function registerManifest() {
+            const manifest = {
+                name: 'Control Atlas',
+                short_name: 'Atlas',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#0f1115',
+                theme_color: '#0f1115',
+                icons: [{ src: DEFAULT_PHOTO, sizes: '512x512', type: 'image/jpeg' }]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        }
+
+        window.onload = () => {
+            registerManifest();
+            const today = new Date().toISOString().split('T')[0];
+            ['eventDate', 'weightDate', 'incDate'].forEach(id => document.getElementById(id).value = today);
+            document.getElementById('weightVal').addEventListener('input', updateFoodCalculator);
+            document.getElementById('weightPct').addEventListener('input', updateFoodCalculator);
+            loadConfigToForm();
+            renderAll();
         };
 
-        function loadInitialData() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(defaultData);
-                const parsed = JSON.parse(raw);
-                return {
-                    ...structuredClone(defaultData),
-                    ...parsed,
-                    config: { ...defaultData.config, ...(parsed.config || {}) },
-                    food: { ...defaultData.food, ...(parsed.food || {}) }
-                };
-            } catch (err) {
-                console.error('Error cargando datos:', err);
-                return structuredClone(defaultData);
-            }
-        }
-
-        let appData = loadInitialData();
-        let currentCalDate = new Date();
-        let toastTimer = null;
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-        }
-
-        function saveData() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-                renderAll();
-            } catch (err) {
-                console.error('Error guardando datos:', err);
-                showToast('⚠️ No se pudo guardar en localStorage');
-            }
-        }
-
+        function saveData() { localStorage.setItem('atlasControlData', JSON.stringify(appData)); renderAll(); }
         function switchView(viewName) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            const target = document.getElementById('view-' + viewName);
-            if (target) target.classList.add('active');
-            const nav = document.getElementById('nav-' + viewName);
-            if (nav) nav.classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('view-' + viewName).classList.add('active');
+            document.getElementById('nav-' + viewName)?.classList.add('active');
+            window.scrollTo(0, 0);
         }
 
         function handlePhotoUpload(event) {
-            const file = event.target.files && event.target.files[0];
+            const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = e => {
                 const img = new Image();
-                img.onload = function() {
+                img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    const maxSize = 300;
-                    let { width, height } = img;
-                    if (width > height) {
-                        if (width > maxSize) { height *= maxSize / width; width = maxSize; }
-                    } else {
-                        if (height > maxSize) { width *= maxSize / height; height = maxSize; }
-                    }
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    appData.config.photo = canvas.toDataURL('image/jpeg', 0.8);
+                    const maxSize = 400;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
+                    else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    appData.config.photo = canvas.toDataURL('image/jpeg', 0.85);
                     saveData();
-                    showToast('📷 Foto de Atlas actualizada');
+                    showToast('Foto actualizada');
                 };
                 img.src = e.target.result;
             };
@@ -843,21 +506,10 @@
 
         function loadConfigToForm() {
             const c = appData.config;
-            document.getElementById('cfgName').value = c.name || 'Atlas';
-            document.getElementById('cfgBreed').value = c.breed || '';
-            document.getElementById('cfgChip').value = c.chip || '';
-            document.getElementById('cfgAiac').value = c.aiac || '';
-            document.getElementById('cfgInsurance').value = c.insurance || '';
-            document.getElementById('cfgAllergies').value = c.allergies || '';
-            document.getElementById('cfgVetName').value = c.vetName || '';
-            document.getElementById('cfgVetPhone').value = c.vetPhone || '';
-            document.getElementById('cfgUrgName').value = c.urgName || '';
-            document.getElementById('cfgUrgPhone').value = c.urgPhone || '';
-            document.getElementById('cfgCyclePipeta').value = c.cyclePipeta || 30;
-            document.getElementById('cfgCycleDesp').value = c.cycleDesp || 90;
-            document.getElementById('cfgCycleBath').value = c.cycleBath || 30;
-            document.getElementById('cfgCycleVaccine').value = c.cycleVaccine || 365;
-
+            ['name','breed','chip','aiac','insurance','allergies','vetName','vetPhone','urgName','urgPhone','cyclePipeta','cycleDesp','cycleBath','cycleVaccine'].forEach(k => {
+                const el = document.getElementById('cfg' + k.charAt(0).toUpperCase() + k.slice(1));
+                if (el) el.value = c[k] ?? '';
+            });
             document.getElementById('foodBrand').value = appData.food.brand || '';
             document.getElementById('foodGrams').value = appData.food.grams || '';
             document.getElementById('foodMeals').value = appData.food.meals || '2';
@@ -867,156 +519,95 @@
         function saveConfig() {
             appData.config = {
                 ...appData.config,
-                name: document.getElementById('cfgName').value.trim() || 'Atlas',
-                breed: document.getElementById('cfgBreed').value.trim(),
-                chip: document.getElementById('cfgChip').value.trim(),
-                aiac: document.getElementById('cfgAiac').value.trim(),
-                insurance: document.getElementById('cfgInsurance').value.trim(),
-                allergies: document.getElementById('cfgAllergies').value.trim(),
-                vetName: document.getElementById('cfgVetName').value.trim(),
-                vetPhone: document.getElementById('cfgVetPhone').value.trim(),
-                urgName: document.getElementById('cfgUrgName').value.trim(),
-                urgPhone: document.getElementById('cfgUrgPhone').value.trim(),
-                cyclePipeta: Math.max(1, parseInt(document.getElementById('cfgCyclePipeta').value, 10) || 30),
-                cycleDesp: Math.max(1, parseInt(document.getElementById('cfgCycleDesp').value, 10) || 90),
-                cycleBath: Math.max(1, parseInt(document.getElementById('cfgCycleBath').value, 10) || 30),
-                cycleVaccine: Math.max(1, parseInt(document.getElementById('cfgCycleVaccine').value, 10) || 365)
+                name: document.getElementById('cfgName').value || 'Atlas',
+                breed: document.getElementById('cfgBreed').value,
+                chip: document.getElementById('cfgChip').value,
+                aiac: document.getElementById('cfgAiac').value,
+                insurance: document.getElementById('cfgInsurance').value,
+                allergies: document.getElementById('cfgAllergies').value,
+                vetName: document.getElementById('cfgVetName').value,
+                vetPhone: document.getElementById('cfgVetPhone').value,
+                urgName: document.getElementById('cfgUrgName').value,
+                urgPhone: document.getElementById('cfgUrgPhone').value,
+                cyclePipeta: parseInt(document.getElementById('cfgCyclePipeta').value) || 30,
+                cycleDesp: parseInt(document.getElementById('cfgCycleDesp').value) || 90,
+                cycleBath: parseInt(document.getElementById('cfgCycleBath').value) || 30,
+                cycleVaccine: parseInt(document.getElementById('cfgCycleVaccine').value) || 365
             };
             saveData();
-            showToast('✅ Configuración guardada');
+            showToast('Configuración guardada');
             switchView('home');
         }
 
         function addCareEvent() {
-            const type = document.getElementById('eventType').value;
             const date = document.getElementById('eventDate').value;
-            const note = document.getElementById('eventNote').value.trim();
-            if (!date) return showToast('Selecciona una fecha');
-
-            appData.events.push({ id: Date.now(), type, date, note });
+            if (!date) return;
+            appData.events.push({ id: Date.now(), type: document.getElementById('eventType').value, date, note: document.getElementById('eventNote').value });
             appData.events.sort((a, b) => new Date(b.date) - new Date(a.date));
             document.getElementById('eventNote').value = '';
             saveData();
-            showToast('📅 Evento guardado');
+            showToast('Evento guardado');
         }
-
         function quickRenew(type) {
-            const today = new Date().toISOString().split('T')[0];
-            appData.events.push({ id: Date.now(), type, date: today, note: 'Renovado hoy desde Inicio' });
+            appData.events.push({ id: Date.now(), type, date: new Date().toISOString().split('T')[0], note: 'Renovado hoy desde Inicio' });
             appData.events.sort((a, b) => new Date(b.date) - new Date(a.date));
             saveData();
-            showToast('✓ Marcado como realizado hoy');
+            showToast('Marcado para hoy');
         }
-
-        function deleteEvent(id) {
-            appData.events = appData.events.filter(e => e.id !== id);
-            saveData();
-            showToast('Evento eliminado');
-        }
-
+        function deleteEvent(id) { appData.events = appData.events.filter(e => e.id !== id); saveData(); }
         function saveFoodConfig() {
-            appData.food = {
-                brand: document.getElementById('foodBrand').value.trim(),
-                grams: Math.max(0, parseFloat(document.getElementById('foodGrams').value) || 0),
-                meals: document.getElementById('foodMeals').value,
-                notes: document.getElementById('foodNotes').value.trim()
-            };
+            appData.food = { brand: document.getElementById('foodBrand').value, grams: parseFloat(document.getElementById('foodGrams').value) || 0, meals: document.getElementById('foodMeals').value, notes: document.getElementById('foodNotes').value };
             saveData();
-            showToast('🥣 Alimentación actualizada');
+            showToast('Alimentación actualizada');
         }
-
         function updateFoodCalculator() {
-            const w = parseFloat(document.getElementById('weightVal').value);
-            const pct = parseFloat(document.getElementById('weightPct').value);
-            const res = document.getElementById('calcFoodResult');
-            if (w > 0 && pct > 0) {
-                const grams = Math.round((w * 1000) * (pct / 100));
-                res.innerHTML = `= <strong>${grams} g/día</strong> (${Math.round(grams / 2)} g/toma)`;
-            } else {
-                res.textContent = 'Introduce peso para calcular gramos';
-            }
+            const w = parseFloat(document.getElementById('weightVal').value), pct = parseFloat(document.getElementById('weightPct').value);
+            document.getElementById('calcFoodResult').innerHTML = (w > 0 && pct > 0) ? `= <strong>${Math.round(w*1000*(pct/100))} g/día</strong>` : 'Introduce peso';
         }
-
         function addWeight() {
-            const weight = parseFloat(document.getElementById('weightVal').value);
-            const date = document.getElementById('weightDate').value;
-            if (!weight || !date) return showToast('Introduce peso y fecha');
-
+            const weight = parseFloat(document.getElementById('weightVal').value), date = document.getElementById('weightDate').value;
+            if (!weight || !date) return;
             appData.weights.push({ id: Date.now(), date, weight });
             appData.weights.sort((a, b) => new Date(b.date) - new Date(a.date));
             document.getElementById('weightVal').value = '';
-            updateFoodCalculator();
             saveData();
-            showToast('⚖️ Peso registrado');
+            showToast('Peso registrado');
         }
-
-        function deleteWeight(id) {
-            appData.weights = appData.weights.filter(w => w.id !== id);
-            saveData();
-            showToast('Pesaje eliminado');
-        }
-
+        function deleteWeight(id) { appData.weights = appData.weights.filter(w => w.id !== id); saveData(); }
         function addIncident() {
-            const date = document.getElementById('incDate').value;
-            const severity = document.getElementById('incSeverity').value;
-            const title = document.getElementById('incTitle').value.trim();
-            const desc = document.getElementById('incDesc').value.trim();
-            if (!date || !title) return showToast('Introduce fecha y motivo');
-
-            appData.incidents.push({ id: Date.now(), date, severity, title, desc });
+            const date = document.getElementById('incDate').value, title = document.getElementById('incTitle').value;
+            if (!date || !title) return;
+            appData.incidents.push({ id: Date.now(), date, severity: document.getElementById('incSeverity').value, title, desc: document.getElementById('incDesc').value });
             appData.incidents.sort((a, b) => new Date(b.date) - new Date(a.date));
-            document.getElementById('incTitle').value = '';
-            document.getElementById('incDesc').value = '';
+            document.getElementById('incTitle').value = ''; document.getElementById('incDesc').value = '';
             saveData();
-            showToast('🩺 Incidencia registrada');
+            showToast('Incidencia guardada');
         }
+        function deleteIncident(id) { appData.incidents = appData.incidents.filter(i => i.id !== id); saveData(); }
 
-        function deleteIncident(id) {
-            appData.incidents = appData.incidents.filter(i => i.id !== id);
-            saveData();
-            showToast('Incidencia eliminada');
-        }
-
+        function renderAll() { renderHome(); renderCalendar(); renderEventsList(); renderWeightAndFood(); renderIncidents(); }
         function getDaysRemaining(type, cycleDays) {
             const filtered = appData.events.filter(e => e.type === type);
             if (!filtered.length) return null;
-            const lastDate = new Date(filtered[0].date + 'T00:00:00');
-            const nextDate = new Date(lastDate);
+            const lastDate = new Date(filtered[0].date), nextDate = new Date(lastDate);
             nextDate.setDate(lastDate.getDate() + cycleDays);
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const diffDays = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
-            return {
-                days: diffDays,
-                nextDateStr: nextDate.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' })
-            };
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+            const today = new Date(); today.setHours(0,0,0,0); nextDate.setHours(0,0,0,0);
+            return { days: Math.ceil((nextDate - today) / 86400000), nextDateStr: nextDate.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) };
         }
 
         function renderHome() {
             const c = appData.config;
+            const photoSrc = c.photo || DEFAULT_PHOTO;
+            document.getElementById('headerAvatar').src = photoSrc;
+            document.getElementById('heroPhoto').src = photoSrc;
             document.getElementById('headerName').textContent = c.name;
             document.getElementById('heroName').textContent = c.name;
-
-            if (c.photo) {
-                document.getElementById('headerAvatar').src = c.photo;
-                document.getElementById('heroPhoto').src = c.photo;
-            }
-
             const lastWeight = appData.weights.length ? `${appData.weights[0].weight} kg` : 'Sin registrar';
             document.getElementById('heroBreed').textContent = `${c.breed || 'Mascota'} · Peso: ${lastWeight}`;
 
-            let badgesHtml = '';
-            if (appData.food.grams) badgesHtml += `<span class="badge">🥣 ${appData.food.grams}g / día</span>`;
-            if (c.allergies) badgesHtml += `<span class="badge alert">⚠️ ${escapeHtml(c.allergies)}</span>`;
-            document.getElementById('heroBadges').innerHTML = badgesHtml;
+            let badges = appData.food.grams ? `<span class="badge">🥣 ${appData.food.grams}g / día</span>` : '';
+            if (c.allergies) badges += `<span class="badge alert">⚠️ ${c.allergies}</span>`;
+            document.getElementById('heroBadges').innerHTML = badges;
 
             const trackers = [
                 { type: 'pipeta', label: 'Pipeta (Ext)', icon: '💧', cycle: c.cyclePipeta },
@@ -1024,269 +615,91 @@
                 { type: 'bano', label: 'Próximo Baño', icon: '🛁', cycle: c.cycleBath },
                 { type: 'vacuna', label: 'Próx. Vacuna', icon: '💉', cycle: c.cycleVaccine }
             ];
-
             document.getElementById('countdownGrid').innerHTML = trackers.map(t => {
                 const info = getDaysRemaining(t.type, t.cycle);
-                let statusClass = '';
-                let daysDisplay = '--';
-                let subDisplay = 'Sin registro previo';
-
+                let cls = '', days = '--', sub = 'Sin registro previo';
                 if (info) {
-                    if (info.days < 0) {
-                        statusClass = 'urgent';
-                        daysDisplay = `Hace ${Math.abs(info.days)} <span class="text-sm font-medium text-gray-400">días</span>`;
-                        subDisplay = `Venció el ${info.nextDateStr}`;
-                    } else if (info.days <= 5) {
-                        statusClass = 'soon';
-                        daysDisplay = `${info.days} <span class="text-sm font-medium text-gray-400">días</span>`;
-                        subDisplay = `Toca el ${info.nextDateStr}`;
-                    } else {
-                        daysDisplay = `${info.days} <span class="text-sm font-medium text-gray-400">días</span>`;
-                        subDisplay = `Toca el ${info.nextDateStr}`;
-                    }
+                    cls = info.days < 0 ? 'urgent' : (info.days <= 5 ? 'soon' : '');
+                    days = info.days < 0 ? `Hace ${Math.abs(info.days)} <span>días</span>` : `${info.days} <span>días</span>`;
+                    sub = info.days < 0 ? `Caducó el ${info.nextDateStr}` : `Toca el ${info.nextDateStr}`;
                 }
-
-                return `
-                    <div class="countdown-card ${statusClass}">
-                        <div class="flex justify-between items-center text-xs text-gray-400 mb-1.5">
-                            <span>${t.label}</span><span>${t.icon}</span>
-                        </div>
-                        <div class="text-2xl font-extrabold">${daysDisplay}</div>
-                        <div class="text-xs text-gray-400 mt-1">${subDisplay}</div>
-                        <button class="cd-action" onclick="quickRenew('${t.type}')">✓ Marcar hoy</button>
-                    </div>
-                `;
+                return `<div class="countdown-card ${cls}"><div class="cd-header"><span>${t.label}</span><span>${t.icon}</span></div><div class="cd-days">${days}</div><div class="cd-date">${sub}</div><button class="cd-action" onclick="quickRenew('${t.type}')">✓ Marcar hoy</button></div>`;
             }).join('');
 
-            const f = appData.food;
-            const perMeal = f.grams && f.meals ? Math.round(f.grams / parseInt(f.meals, 10)) : 0;
-            document.getElementById('homeFoodCard').innerHTML = `
-                <div class="flex justify-between items-center gap-3">
-                    <div>
-                        <div class="font-bold text-sm">${escapeHtml(f.brand || 'Sin definir')}</div>
-                        <div class="text-xs text-gray-400 mt-0.5">
-                            ${escapeHtml(f.meals)} tomas/día (${perMeal} g/toma)${f.notes ? ' · ' + escapeHtml(f.notes) : ''}
-                        </div>
-                    </div>
-                    <div class="text-xl font-extrabold text-[#df8e5d]">${f.grams || 0}g</div>
-                </div>
-            `;
+            const perMeal = appData.food.grams && appData.food.meals ? Math.round(appData.food.grams / parseInt(appData.food.meals)) : 0;
+            document.getElementById('homeFoodCard').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:700;">${appData.food.brand || 'Sin definir'}</div><div style="font-size:0.8rem;color:var(--text-muted);">${appData.food.meals} tomas (${perMeal} g/toma)</div></div><div style="font-size:1.3rem;font-weight:800;color:var(--accent-hover);">${appData.food.grams || 0}g</div></div>`;
 
             document.getElementById('homeEmergencyBox').innerHTML = `
-                <h3 class="text-red-300 text-sm font-bold mb-2">🚨 Datos Críticos y Teléfonos</h3>
-                <div class="emergency-row"><span><strong>Microchip:</strong> ${escapeHtml(c.chip || 'No configurado')}</span></div>
-                <div class="emergency-row"><span><strong>AIAC:</strong> ${escapeHtml(c.aiac || 'No configurado')}</span></div>
-                <div class="emergency-row"><span><strong>Seguro RC:</strong> ${escapeHtml(c.insurance || 'No configurado')}</span></div>
-                <div class="emergency-row">
-                    <span>🩺 ${escapeHtml(c.vetName || 'Veterinario')}</span>
-                    ${c.vetPhone ? `<a href="tel:${escapeHtml(c.vetPhone)}" class="call-link">📞 ${escapeHtml(c.vetPhone)}</a>` : '<span class="text-xs text-gray-400">Sin telf.</span>'}
-                </div>
-                <div class="emergency-row">
-                    <span>🚑 ${escapeHtml(c.urgName || 'Urgencias 24h')}</span>
-                    ${c.urgPhone ? `<a href="tel:${escapeHtml(c.urgPhone)}" class="call-link">📞 ${escapeHtml(c.urgPhone)}</a>` : '<span class="text-xs text-gray-400">Sin telf.</span>'}
-                </div>
+                <h3>🚨 Datos Críticos y Teléfonos</h3>
+                <div class="emergency-row"><span><strong>Microchip:</strong> ${c.chip || 'No configurado'}</span></div>
+                <div class="emergency-row"><span><strong>AIAC:</strong> ${c.aiac || 'No configurado'}</span></div>
+                <div class="emergency-row"><span><strong>Seguro RC:</strong> ${c.insurance || 'No configurado'}</span></div>
+                <div class="emergency-row"><span>🩺 ${c.vetName || 'Veterinario'}</span>${c.vetPhone ? `<a href="tel:${c.vetPhone}" class="call-link">📞 ${c.vetPhone}</a>` : ''}</div>
+                <div class="emergency-row"><span>🚑 ${c.urgName || 'Urgencias 24h'}</span>${c.urgPhone ? `<a href="tel:${c.urgPhone}" class="call-link">📞 ${c.urgPhone}</a>` : ''}</div>
             `;
         }
 
         function renderCalendar() {
-            const year = currentCalDate.getFullYear();
-            const month = currentCalDate.getMonth();
-            document.getElementById('calMonthYear').textContent =
-                currentCalDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-
-            const firstDay = new Date(year, month, 1).getDay();
-            const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+            const year = currentCalDate.getFullYear(), month = currentCalDate.getMonth();
+            document.getElementById('calMonthYear').textContent = currentCalDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            const startOffset = (new Date(year, month, 1).getDay() + 6) % 7;
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             const todayStr = new Date().toISOString().split('T')[0];
-
-            let html = '';
-            for (let i = 0; i < startOffset; i++) html += `<div class="bg-transparent"></div>`;
-
+            let html = Array(startOffset).fill('<div class="cal-cell" style="background:transparent;"></div>').join('');
             for (let d = 1; d <= daysInMonth; d++) {
-                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const isToday = dateStr === todayStr ? 'today' : '';
-                const dayEvents = appData.events.filter(e => e.date === dateStr);
-                const dayIncs = appData.incidents.filter(i => i.date === dateStr);
-
-                let dots = '';
-                dayEvents.forEach(e => {
-                    if (e.type === 'vet' || e.type === 'vacuna') dots += `<span class="dot dot-vet"></span>`;
-                    if (e.type === 'bano') dots += `<span class="dot dot-bath"></span>`;
-                    if (e.type === 'pipeta') dots += `<span class="dot dot-pipeta"></span>`;
-                    if (e.type === 'desp_int') dots += `<span class="dot dot-desp"></span>`;
-                });
-                dayIncs.forEach(() => dots += `<span class="dot dot-inc"></span>`);
-
-                html += `<div class="cal-cell ${isToday}"><span>${d}</span><div class="flex gap-0.5 flex-wrap justify-center mt-1">${dots}</div></div>`;
+                const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const dots = [
+                    ...appData.events.filter(e => e.date === dateStr).map(e => `<span class="dot dot-${e.type === 'desp_int' ? 'desp' : (e.type === 'bano' ? 'bath' : (e.type === 'pipeta' ? 'pipeta' : 'vet'))}"></span>`),
+                    ...appData.incidents.filter(i => i.date === dateStr).map(() => `<span class="dot dot-inc"></span>`)
+                ].join('');
+                html += `<div class="cal-cell ${dateStr === todayStr ? 'today' : ''}"><span>${d}</span><div class="cal-dots">${dots}</div></div>`;
             }
             document.getElementById('calDaysGrid').innerHTML = html;
         }
-
-        function changeMonth(delta) {
-            currentCalDate.setMonth(currentCalDate.getMonth() + delta);
-            renderCalendar();
-        }
+        function changeMonth(delta) { currentCalDate.setMonth(currentCalDate.getMonth() + delta); renderCalendar(); }
 
         function renderEventsList() {
-            const labels = {
-                pipeta: '💧 Pipeta / Ext.',
-                desp_int: '💊 Desp. Interna',
-                bano: '🛁 Baño',
-                vacuna: '💉 Vacuna',
-                vet: '🩺 Veterinario'
-            };
-            const list = document.getElementById('eventsHistoryList');
-            if (!appData.events.length) {
-                list.innerHTML = `<p class="text-center text-gray-400 text-sm">No hay registros todavía.</p>`;
-                return;
-            }
-            list.innerHTML = appData.events.map(e => `
-                <div class="log-item">
-                    <div>
-                        <div class="text-xs font-semibold text-[#df8e5d] mb-0.5">${new Date(e.date + 'T00:00:00').toLocaleDateString('es-ES')} · ${labels[e.type] || e.type}</div>
-                        <p class="text-sm text-gray-300">${escapeHtml(e.note || 'Sin notas adicionales')}</p>
-                    </div>
-                    <button class="delete-btn" onclick="deleteEvent(${e.id})" aria-label="Eliminar evento">🗑️</button>
-                </div>
-            `).join('');
+            const labels = { pipeta: '💧 Pipeta', desp_int: '💊 Desp. Interna', bano: '🛁 Baño', vacuna: '💉 Vacuna', vet: '🩺 Veterinario' };
+            document.getElementById('eventsHistoryList').innerHTML = appData.events.length ? appData.events.map(e => `<div class="log-item"><div><div class="log-meta">${new Date(e.date).toLocaleDateString('es-ES')} · ${labels[e.type]}</div><p>${e.note || ''}</p></div><button class="delete-btn" onclick="deleteEvent(${e.id})">🗑️</button></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);">Sin registros.</p>';
         }
 
         function renderWeightAndFood() {
-            const list = document.getElementById('weightHistoryList');
-            const chartBox = document.getElementById('weightChartBox');
-
+            const list = document.getElementById('weightHistoryList'), chartBox = document.getElementById('weightChartBox');
             if (!appData.weights.length) {
-                list.innerHTML = `<p class="text-center text-gray-400 text-sm">Aún no has registrado ningún peso.</p>`;
-                chartBox.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-gray-400">Registra al menos 2 pesos para ver la gráfica</div>`;
+                list.innerHTML = '<p style="text-align:center;color:var(--text-muted);">Sin pesajes.</p>';
+                chartBox.innerHTML = '';
                 return;
             }
-
-            list.innerHTML = appData.weights.map((w, idx) => {
-                let diffStr = '';
-                if (idx < appData.weights.length - 1) {
-                    const diff = (w.weight - appData.weights[idx + 1].weight).toFixed(2);
-                    diffStr = diff > 0 ? ` (+${diff} kg)` : ` (${diff} kg)`;
-                }
-                return `
-                    <div class="log-item">
-                        <div>
-                            <div class="text-xs font-semibold text-[#df8e5d]">${new Date(w.date + 'T00:00:00').toLocaleDateString('es-ES')}</div>
-                            <h4 class="font-bold text-sm mt-0.5">${w.weight} kg <span class="text-xs text-gray-400 font-normal">${diffStr}</span></h4>
-                        </div>
-                        <button class="delete-btn" onclick="deleteWeight(${w.id})" aria-label="Eliminar peso">🗑️</button>
-                    </div>
-                `;
-            }).join('');
-
+            list.innerHTML = appData.weights.map(w => `<div class="log-item"><div><div class="log-meta">${new Date(w.date).toLocaleDateString('es-ES')}</div><h4>${w.weight} kg</h4></div><button class="delete-btn" onclick="deleteWeight(${w.id})">🗑️</button></div>`).join('');
             const chrono = [...appData.weights].reverse().slice(-10);
-            if (chrono.length < 2) {
-                chartBox.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-gray-400">Añade otro pesaje para dibujar la curva</div>`;
-                return;
-            }
-
-            const minW = Math.min(...chrono.map(d => d.weight)) * 0.95;
-            const maxW = Math.max(...chrono.map(d => d.weight)) * 1.05;
-            const range = maxW - minW || 1;
-            const width = 300;
-            const height = 115;
-
-            const coords = chrono.map((d, i) => ({
-                x: (i / (chrono.length - 1)) * (width - 40) + 20,
-                y: height - ((d.weight - minW) / range) * (height - 32) - 16,
-                weight: d.weight
-            }));
-
-            const points = coords.map(p => `${p.x},${p.y}`).join(' ');
-            const circles = coords.map(p => `
-                <circle cx="${p.x}" cy="${p.y}" r="4" fill="#c87a4b" />
-                <text x="${p.x}" y="${p.y - 8}" fill="#f3f4f6" font-size="9" text-anchor="middle">${p.weight}</text>
-            `).join('');
-
-            chartBox.innerHTML = `
-                <svg viewBox="0 0 ${width} ${height}" class="w-full h-full">
-                    <polyline fill="none" stroke="#c87a4b" stroke-width="2.5" points="${points}" />
-                    ${circles}
-                </svg>
-            `;
+            if (chrono.length < 2) return;
+            const minW = Math.min(...chrono.map(d => d.weight)) * 0.95, maxW = Math.max(...chrono.map(d => d.weight)) * 1.05, range = maxW - minW || 1;
+            const pts = chrono.map((d, i) => `${(i/(chrono.length-1))*260+20},${110-((d.weight-minW)/range)*80-15}`).join(' ');
+            chartBox.innerHTML = `<svg viewBox="0 0 300 110" style="width:100%;height:100%;"><polyline fill="none" stroke="#c87a4b" stroke-width="2.5" points="${pts}"/></svg>`;
         }
 
         function renderIncidents() {
-            const list = document.getElementById('incidentsList');
-            if (!appData.incidents.length) {
-                list.innerHTML = `<p class="text-center text-gray-400 text-sm">No hay incidencias registradas.</p>`;
-                return;
-            }
-            list.innerHTML = appData.incidents.map(i => `
-                <div class="log-item">
-                    <div>
-                        <div class="text-xs font-semibold text-[#df8e5d] mb-0.5">${new Date(i.date + 'T00:00:00').toLocaleDateString('es-ES')} · ${escapeHtml(i.severity)}</div>
-                        <h4 class="font-bold text-sm">${escapeHtml(i.title)}</h4>
-                        <p class="text-xs text-gray-400 mt-0.5">${escapeHtml(i.desc || '')}</p>
-                    </div>
-                    <button class="delete-btn" onclick="deleteIncident(${i.id})" aria-label="Eliminar incidencia">🗑️</button>
-                </div>
-            `).join('');
-        }
-
-        function renderAll() {
-            renderHome();
-            renderCalendar();
-            renderEventsList();
-            renderWeightAndFood();
-            renderIncidents();
+            document.getElementById('incidentsList').innerHTML = appData.incidents.length ? appData.incidents.map(i => `<div class="log-item"><div><div class="log-meta">${new Date(i.date).toLocaleDateString('es-ES')} · ${i.severity}</div><h4>${i.title}</h4><p>${i.desc || ''}</p></div><button class="delete-btn" onclick="deleteIncident(${i.id})">🗑️</button></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);">Sin incidencias.</p>';
         }
 
         function exportData() {
-            try {
-                const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appData, null, 2));
-                const anchor = document.createElement('a');
-                anchor.href = dataStr;
-                anchor.download = `backup_atlas_${new Date().toISOString().split('T')[0]}.json`;
-                document.body.appendChild(anchor);
-                anchor.click();
-                anchor.remove();
-                showToast('📤 Copia JSON exportada');
-            } catch (err) {
-                console.error(err);
-                showToast('Error al exportar');
-            }
+            const a = document.createElement('a');
+            a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData));
+            a.download = `backup_atlas_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            showToast('Copia exportada');
         }
-
-        function importData(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
+        function importData(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const r = new FileReader();
+            r.onload = ev => {
                 try {
-                    const imported = JSON.parse(e.target.result);
-                    if (!imported || !imported.config) throw new Error('Estructura inválida');
-                    appData = {
-                        ...structuredClone(defaultData),
-                        ...imported,
-                        config: { ...defaultData.config, ...imported.config },
-                        food: { ...defaultData.food, ...(imported.food || {}) }
-                    };
-                    saveData();
-                    loadConfigToForm();
-                    showToast('✅ Datos restaurados');
-                } catch (err) {
-                    console.error(err);
-                    showToast('❌ Archivo JSON no válido');
-                }
+                    const d = JSON.parse(ev.target.result);
+                    if (d?.config) { appData = d; saveData(); loadConfigToForm(); showToast('Datos restaurados'); }
+                } catch { showToast('Archivo JSON no válido'); }
             };
-            reader.readAsText(file);
+            r.readAsText(file);
         }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('eventDate').value = today;
-            document.getElementById('weightDate').value = today;
-            document.getElementById('incDate').value = today;
-            document.getElementById('weightVal').addEventListener('input', updateFoodCalculator);
-            document.getElementById('weightPct').addEventListener('input', updateFoodCalculator);
-            loadConfigToForm();
-            renderAll();
-        });
     </script>
 </body>
 </html>
